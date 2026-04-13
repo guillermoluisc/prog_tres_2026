@@ -1,30 +1,15 @@
-import Saludo from './components/Saludo'
-import Tarjeta from './components/Tarjeta'
-import Boton from './components/Boton'
-import PerfilConFoto from './components/PerfilConFoto'
-import Prueba from './components/Prueba'
-import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import Inicio from './pages/Inicio'
+import SegundaPagina from './pages/SegundaPagina'
 
 function App() {
   return (
-    <div className="app">
-      <Saludo nombre="Ana" />
-      <Saludo nombre="Juan" />
-
-      <Tarjeta
-        titulo="React"
-        descripcion="Una biblioteca de JavaScript para construir interfaces de usuario."
-      />
-      <Tarjeta
-        titulo="Vite"
-        descripcion="Una herramienta de desarrollo rápida para proyectos modernos."
-      />
-
-      <Boton texto="Hacer algo" />
-      <Boton texto="Cancelar" />
-      <PerfilConFoto nombre="Juan" profesion="Ingeniera de software" descripcion="Amante de la tecnología y el desarrollo web." />
-      <Prueba titulo="Esto es una prueba" />
-    </div>
+    <Routes>
+      {/* inicio es un componente / otra página */}
+      <Route path="/" element={<Inicio />} />
+      <Route path="/segunda" element={<SegundaPagina />} />
+      {/* Aquí agregamos las rutas de nuestro proyecto */}
+    </Routes>
   )
 }
 
