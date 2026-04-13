@@ -1,0 +1,46 @@
+.perfil-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.perfil-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  width: 280px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.perfil-foto {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.perfil-nombre {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #1a1a1a;
+}
+
+.perfil-profesion {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6c63ff;
+  font-weight: 600;
+}
+
+.perfil-descripcion {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+  text-align: center;
+  line-height: 1.5;
+}

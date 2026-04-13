@@ -1,0 +1,67 @@
+COMPONENTES EN REACT
+====================
+
+Un componente en React es una función de JavaScript que devuelve JSX. JSX es una sintaxis especial que parece HTML pero en realidad es JavaScript. Cada componente representa una pieza de la interfaz: puede ser un botón, una tarjeta, un formulario, o incluso una página entera.
+
+La regla más importante es que el nombre del componente siempre empieza con mayúscula. Esto es lo que le permite a React distinguir entre un componente propio (Saludo) y una etiqueta HTML nativa (div, p, h1).
+
+ESTRUCTURA DE UN ARCHIVO JSX
+-----------------------------
+
+Un archivo .jsx típico tiene tres partes:
+
+1. Imports: todo lo que el componente necesita de afuera (otros componentes, imágenes, estilos).
+2. La función del componente: donde se define qué devuelve visualmente.
+3. El export: para que otros archivos puedan usar este componente.
+
+Ejemplo mínimo:
+
+    function Saludo() {
+      return (
+        <h1>Hola!</h1>
+      )
+    }
+
+    export default Saludo
+
+QUÉ SON LAS PROPS
+-----------------
+
+Las props (abreviación de "properties") son los parámetros que le pasamos a un componente desde afuera. Funcionan exactamente igual que los parámetros de una función. Permiten reutilizar el mismo componente con datos distintos.
+
+Cuando usamos un componente en JSX, las props se escriben como atributos HTML:
+
+    <Saludo nombre="Ana" />
+    <Saludo nombre="Juan" />
+
+Y dentro del componente, las recibimos como un objeto:
+
+    function Saludo({ nombre }) {
+      return 
+      <>
+          <h1/>
+      
+      </>
+
+    }
+
+Las llaves { } dentro del JSX sirven para insertar cualquier expresión de JavaScript: una variable, el resultado de una operación, o el valor de una prop.
+
+REUTILIZACIÓN Y COMPOSICIÓN
+----------------------------
+
+La gran ventaja de los componentes es que se pueden reutilizar. Un mismo componente Tarjeta puede usarse diez veces con distintos títulos y descripciones. Esto evita repetir código y hace que los cambios sean fáciles: si modificamos el componente, el cambio se aplica en todos los lugares donde se usa.
+
+Los componentes también se pueden anidar: App puede contener Tarjeta, y Tarjeta puede contener Boton. A esto se le llama composición.
+
+UNA SOLA RESPONSABILIDAD
+-------------------------
+
+Un buen componente hace una sola cosa. Si un componente está haciendo demasiado, conviene dividirlo. Un componente pequeño y enfocado es más fácil de entender, de reutilizar y de modificar.
+
+DÓNDE GUARDAR LOS COMPONENTES
+-------------------------------
+
+La convención más común es crear una carpeta "components" dentro de "src". Cada componente vive en su propio archivo, con el mismo nombre que la función. Por ejemplo, el componente Boton vive en src/components/Boton.jsx.
+
+
