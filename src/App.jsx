@@ -1,31 +1,53 @@
-import Saludo from './components/Saludo'
-import Tarjeta from './components/Tarjeta'
-import Boton from './components/Boton'
-import PerfilConFoto from './components/PerfilConFoto'
-import Prueba from './components/Prueba'
 import './App.css'
-
+import { useContador } from './hooks/useContador';
+import { useInput } from './hooks/useInput';
+import { usePosts } from './hooks/usePosts';
 function App() {
+
+  //1
+  const { contador, incrementar, decrementar, reset } = useContador();
+
+  //2
+  const nombre = useInput("");
+  const email = useInput("");
+
+  //3
+  const { posts, loading } = usePosts();
+  if (loading) return <p>Cargando...</p>;
+
+
   return (
-    <div className="app">
-      <Saludo nombre="Ana" />
-      <Saludo nombre="Juan" />
+    <div>
+      {/* 1 */}
+      <h1>Contador: {contador}</h1>
 
-      <Tarjeta
-        titulo="React"
-        descripcion="Una biblioteca de JavaScript para construir interfaces de usuario."
-      />
-      <Tarjeta
-        titulo="Vite"
-        descripcion="Una herramienta de desarrollo rápida para proyectos modernos."
-      />
+      <button onClick={incrementar}>+</button>
+      <button onClick={decrementar}>-</button>
+      <button onClick={reset}>Reset</button>
 
-      <Boton texto="Hacer algo" />
-      <Boton texto="Cancelar" />
-      <PerfilConFoto nombre="Juan" profesion="Ingeniera de software" descripcion="Amante de la tecnología y el desarrollo web." />
-      <Prueba titulo="Esto es una prueba" />
+      {/* 2 */}
+      <hr />
+      <input placeholder="Nombre" {...nombre} />
+      <input placeholder="Email" {...email} />
+
+      <hr />
+
+      <p>Nombre: {nombre.value}</p>
+      <p>Email: {email.value}</p>
+      {/* 3 */}
+
+       <hr />
+
+       <div>
+        <h1>Posts</h1>
+        <ul>
+          {posts.map((post) => (
+            <li key={post.id}>{post.title}</li>
+          ))}
+        </ul>
+      </div>
     </div>
-  )
+  );
 }
 
 export default App
