@@ -9,6 +9,7 @@ export default function TaskInput({ onAgregar }) {
     setValor("");
   }
 
+  //para agregar tareas con la tecla Enter, se agrega un evento onKeyDown al input que llama a la función handleKeyDown, la cual verifica si la tecla presionada es "Enter" y en ese caso llama a handleAgregar para agregar la tarea.
   function handleKeyDown(e) {
     if (e.key === "Enter") handleAgregar();
   }
