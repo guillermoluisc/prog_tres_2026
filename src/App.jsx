@@ -1,31 +1,49 @@
-import Saludo from './components/Saludo'
-import Tarjeta from './components/Tarjeta'
-import Boton from './components/Boton'
-import PerfilConFoto from './components/PerfilConFoto'
-import Prueba from './components/Prueba'
-import './App.css'
+import { useState } from "react";
+import TaskInput from "./components/TaskInput";
+import TaskList from "./components/TaskList";
+import "./index.css";
 
-function App() {
+let nextId = 1;
+
+export default function App() {
+  const [tareas, setTareas] = useState([]);
+
+  function agregarTarea(texto) {
+    setTareas([
+      ...tareas,
+      { id: nextId++, texto, completada: false },
+    ]);
+  }
+
+  function toggleTarea(id) {
+    setTareas(
+      tareas.map((t) =>
+        t.id === id ? { ...t, completada: !t.completada } : t
+      )
+    );
+  }
+
+  function eliminarTarea(id) {
+    setTareas(tareas.filter((t) => t.id !== id));
+  }
+
+  const completadas = tareas.filter((t) => t.completada).length;
+
   return (
     <div className="app">
-      <Saludo nombre="Ana" />
-      <Saludo nombre="Juan" />
+      <h1>Lista de Tareas</h1>
 
-      <Tarjeta
-        titulo="React"
-        descripcion="Una biblioteca de JavaScript para construir interfaces de usuario."
-      />
-      <Tarjeta
-        titulo="Vite"
-        descripcion="Una herramienta de desarrollo rápida para proyectos modernos."
-      />
+      <div className="stats">
+        <span>Total: <strong>{tareas.length}</strong></span>
+        <span>Completadas: <strong>{completadas}</strong></span>
+      </div>
 
-      <Boton texto="Hacer algo" />
-      <Boton texto="Cancelar" />
-      <PerfilConFoto nombre="Juan" profesion="Ingeniera de software" descripcion="Amante de la tecnología y el desarrollo web." />
-      <Prueba titulo="Esto es una prueba" />
+      <TaskInput onAgregar={agregarTarea} />
+      <TaskList
+        tareas={tareas}
+        onToggle={toggleTarea}
+        onEliminar={eliminarTarea}
+      />
     </div>
-  )
+  );
 }
-
-export default App
