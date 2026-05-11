@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: #0f0f0f;
+  color: #eee;
+}
+
+/* Páginas */
+.pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.titulo-pagina {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.mensaje {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1.2rem;
+  color: #aaa;
+}
+
+.mensaje.error {
+  color: #e55;
+}
+
+/* Grid de tarjetas */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tarjeta */
+.anime-card {
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.anime-card:hover {
+  transform: scale(1.03);
+}
+
+.anime-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.anime-card-info {
+  padding: 0.75rem;
+}
+
+.anime-card-info h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.anime-card-info p {
+  font-size: 0.78rem;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.anime-score {
+  font-size: 0.85rem;
+  color: #f5c518;
+}
+
+/* Página de detalle */
+.detalle-contenido {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.detalle-imagen {
+  width: 250px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.detalle-info h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.detalle-estado {
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+.detalle-info p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.detalle-sinopsis {
+  margin-top: 1rem;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.btn-volver {
+  background: none;
+  border: 1px solid #555;
+  color: #eee;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-volver:hover {
+  background: #333;
+}

@@ -1,14 +1,13 @@
 import { Routes, Route } from 'react-router-dom'
 import Inicio from './pages/Inicio'
-import SegundaPagina from './pages/SegundaPagina'
+import DetalleAnime from './pages/DetalleAnime'
 
 function App() {
   return (
     <Routes>
-      {/* inicio es un componente / otra página */}
       <Route path="/" element={<Inicio />} />
-      <Route path="/segunda" element={<SegundaPagina />} />
-      {/* Aquí agregamos las rutas de nuestro proyecto */}
+      {/* :id es un parámetro dinámico — cambia según el anime */}
+      <Route path="/anime/:id" element={<DetalleAnime />} />
     </Routes>
   )
 }

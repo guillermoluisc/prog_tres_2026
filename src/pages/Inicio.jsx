@@ -1,17 +1,21 @@
-import { Link } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
+import useAnimes from '../hooks/useAnimes'
+import AnimeCard from '../components/AnimeCard'
 
+// Página CONTENEDORA: usa el hook, maneja loading/error, pasa datos al componente
 function Inicio() {
-    const navigate = useNavigate();
+  const { animes, cargando, error } = useAnimes()
+
+  if (cargando) return <p className="mensaje">Cargando animes...</p>
+  if (error) return <p className="mensaje error">Error: {error}</p>
+
   return (
-    <div>
-      <h1>Página de Inicio</h1>
-      {/* solo para ir a otra página */}
-      <Link to="/segunda">Ir a Segunda Página</Link>
-      {/* si hay que hacer algo antes de ir a la otra página, se puede usar el useNavigate */}
-            <button type="button" onClick={() => navigate('/segunda')}>
-        Ir a Segunda Página
-      </button>
+    <div className="pagina">
+      <h1 className="titulo-pagina">Top Animes</h1>
+      <div className="anime-grid">
+        {animes.map((anime) => (
+          <AnimeCard key={anime.mal_id} anime={anime} />
+        ))}
+      </div>
     </div>
   )
 }
