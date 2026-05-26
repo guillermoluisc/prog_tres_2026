@@ -33,6 +33,23 @@ body {
   color: #e55;
 }
 
+/* Buscador */
+.buscador {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.5rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #eee;
+  font-size: 1rem;
+}
+
+.buscador:focus {
+  outline: none;
+  border-color: #666;
+}
+
 /* Grid de tarjetas */
 .anime-grid {
   display: grid;

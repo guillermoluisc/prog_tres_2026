@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React - useContext y useMemo</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      line-height:1.6;
+    }
+
+    .slide{
+      min-height:100vh;
+      padding:60px;
+      border-bottom:2px solid rgba(255,255,255,.1);
+    }
+
+    h1{
+      font-size:48px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    h2{
+      font-size:36px;
+      margin-bottom:20px;
+      color:#facc15;
+    }
+
+    h3{
+      margin-top:20px;
+      margin-bottom:10px;
+      color:#4ade80;
+    }
+
+    p{
+      margin-bottom:15px;
+      font-size:20px;
+    }
+
+    ul{
+      margin-left:30px;
+      font-size:20px;
+    }
+
+    li{
+      margin-bottom:10px;
+    }
+
+    .code{
+      background:#111827;
+      padding:20px;
+      border-radius:12px;
+      overflow:auto;
+      margin-top:20px;
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    pre{
+      color:#e2e8f0;
+      font-size:16px;
+    }
+
+    .box{
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      margin-top:20px;
+      border-left:6px solid #38bdf8;
+    }
+
+    .good{
+      border-left-color:#22c55e;
+    }
+
+    .bad{
+      border-left-color:#ef4444;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin-top:20px;
+    }
+
+    .mini-card{
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+    }
+
+    .emoji{
+      font-size:50px;
+      margin-bottom:10px;
+    }
+
+    .flow{
+      margin-top:20px;
+      padding:20px;
+      background:#111827;
+      border-radius:12px;
+      text-align:center;
+      font-size:24px;
+    }
+
+    .highlight{
+      color:#38bdf8;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <section class="slide">
+    <h1>React: useContext y useMemo</h1>
+
+    <p>
+      Vamos a entender estos hooks usando SU proyecto de animes.
+    </p>
+
+    <div class="box">
+      <p>
+        El objetivo es entender:
+      </p>
+
+      <ul>
+        <li>✅ Qué problema resuelve <span class="highlight">useContext</span></li>
+        <li>✅ Qué problema resuelve <span class="highlight">useMemo</span></li>
+        <li>✅ Qué pasa SIN usarlos</li>
+        <li>✅ Qué ventajas tiene Su código actual</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+
+    <h2>¿Qué hace useContext?</h2>
+
+    <p>
+      useContext sirve para compartir datos entre componentes
+      SIN pasar props manualmente por todos lados.
+    </p>
+
+    <div class="flow">
+      App → Inicio → Lista → Card → Botón
+    </div>
+
+    <div class="box bad">
+      <h3>❌ SIN useContext</h3>
+
+      <p>
+        Cada componente tendría que recibir props aunque no las use.
+      </p>
+
+      <pre>
+App
+ └── Inicio(animes)
+      └── Lista(animes)
+           └── AnimeCard(animes)
+      </pre>
+
+      <p>
+        Esto se llama:
+      </p>
+
+      <h3>PROP DRILLING</h3>
+    </div>
+
+    <div class="box good">
+      <h3>✅ CON useContext</h3>
+
+      <p>
+        Los datos viven en un "depósito global".
+      </p>
+
+      <p>
+        Cualquier componente puede acceder directamente.
+      </p>
+
+      <pre>
+const { animes } = useAnimesContext()
+      </pre>
+    </div>
+
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide">
+
+    <h2>¿Qué hace Su AnimesProvider?</h2>
+
+    <p>
+      Este componente guarda y comparte los datos.
+    </p>
+
+    <div class="code">
+<pre>
+export function AnimesProvider({ children }) {
+
+  const [animes, setAnimes] = useState([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    getAnimes()
+      .then((data) => setAnimes(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setCargando(false))
+  }, [])
+
+  return (
+    &lt;AnimesContext.Provider 
+      value={{ animes, cargando, error }}
+    &gt;
+      {children}
+    &lt;/AnimesContext.Provider&gt;
+  )
+}
+</pre>
+    </div>
+
+    <div class="box">
+      <h3>📦 ¿Qué está pasando?</h3>
+
+      <ul>
+        <li>Se obtienen los animes desde la API</li>
+        <li>Se guardan en el estado</li>
+        <li>Se comparten con toda la aplicación</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+
+    <h2>¿Qué pasaría SIN useContext?</h2>
+
+    <div class="grid">
+
+      <div class="mini-card">
+        <div class="emoji">😵</div>
+        <h3>Muchos Props</h3>
+
+        <p>
+          Tendrías que pasar animes, cargando y error
+          por todos los componentes.
+        </p>
+      </div>
+
+      <div class="mini-card">
+        <div class="emoji">🧱</div>
+        <h3>Código más difícil</h3>
+
+        <p>
+          Los componentes intermedios reciben datos
+          que ni siquiera usan.
+        </p>
+      </div>
+
+      <div class="mini-card">
+        <div class="emoji">🐌</div>
+        <h3>Más mantenimiento</h3>
+
+        <p>
+          Si agregás un dato nuevo,
+          tenés que modificar muchos componentes.
+        </p>
+      </div>
+
+      <div class="mini-card">
+        <div class="emoji">😰</div>
+        <h3>Escala mal</h3>
+
+        <p>
+          En proyectos grandes se vuelve caótico.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+
+    <h2>¿Qué hace useMemo?</h2>
+
+    <p>
+      useMemo guarda un cálculo para evitar hacerlo
+      nuevamente en cada render.
+    </p>
+
+    <div class="code">
+<pre>
+const animesFiltrados = useMemo(() => {
+  return animes.filter((anime) =>
+    anime.title.toLowerCase()
+      .includes(busqueda.toLowerCase())
+  )
+}, [animes, busqueda])
+</pre>
+    </div>
+
+    <div class="box">
+      <h3>🧠 Idea principal</h3>
+
+      <p>
+        "Si los datos no cambiaron,
+        no recalcules todo otra vez."
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide">
+
+    <h2>¿Qué pasa SIN useMemo?</h2>
+
+    <div class="box bad">
+      <h3>❌ Cada render vuelve a filtrar TODO</h3>
+
+      <pre>
+const animesFiltrados = animes.filter(...)
+      </pre>
+
+      <p>
+        Aunque React renderice por otra razón,
+        el filtro se ejecuta nuevamente.
+      </p>
+    </div>
+
+    <div class="box good">
+      <h3>✅ Con useMemo</h3>
+
+      <p>
+        React reutiliza el resultado anterior
+        mientras animes y busqueda no cambien.
+      </p>
+    </div>
+
+    <div class="flow">
+      Cambia búsqueda → recalcula ✅
+      <br><br>
+      NO cambia búsqueda → reutiliza resultado ✅
+    </div>
+
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide">
+
+    <h2>¿Por qué en Su proyecto casi no se nota?</h2>
+
+    <p>
+      Porque tenés pocos animes.
+    </p>
+
+    <div class="box">
+      <h3>📌 Con pocos datos</h3>
+
+      <p>
+        Filtrar 10 o 20 elementos es rapidísimo.
+      </p>
+    </div>
+
+    <div class="box">
+      <h3>📌 Con MUCHOS datos</h3>
+
+      <p>
+        Filtrar miles de elementos en cada render
+        puede volver lenta la app.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide">
+
+    <h2>Resumen Final</h2>
+
+    <div class="grid">
+
+      <div class="mini-card">
+        <h3>useContext</h3>
+
+        <p>
+          Comparte datos globalmente
+          evitando prop drilling.
+        </p>
+      </div>
+
+      <div class="mini-card">
+        <h3>useMemo</h3>
+
+        <p>
+          Guarda cálculos costosos
+          para mejorar rendimiento.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="box good">
+      <h3>Su código está bien diseñado porque:</h3>
+
+      <ul>
+        <li>✅ Separás lógica y UI</li>
+        <li>✅ Compartís estado correctamente</li>
+        <li>✅ Evitás prop drilling</li>
+        <li>✅ Optimizás renders</li>
+        <li>✅ Es escalable</li>
+      </ul>
+    </div>
+
+  </section>
+
+</body>
+</html>
