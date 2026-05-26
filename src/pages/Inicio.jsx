@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { useAnimesContext } from '../context/AnimesContext'
 import AnimeCard from '../components/AnimeCard'
 
@@ -26,6 +27,9 @@ function Inicio() {
 
   return (
     <div className="pagina">
+      <div className="nav-links">
+        <Link to="/fetch" className="nav-link">Ver ejemplos de Fetch →</Link>
+      </div>
       <h1 className="titulo-pagina">Top Animes</h1>
       <input
         className="buscador"

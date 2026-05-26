@@ -144,3 +144,145 @@ body {
 .btn-volver:hover {
   background: #333;
 }
+
+/* ── Navegación ──────────────────────────────────────────────────────────── */
+.nav-links {
+  margin-bottom: 1.5rem;
+}
+
+.nav-link {
+  color: #7eb8f7;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid #2a4a6b;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-link:hover {
+  background: #1a2e42;
+}
+
+/* ── Página de ejemplos Fetch ────────────────────────────────────────────── */
+.subtitulo-pagina {
+  color: #aaa;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.subtitulo-pagina code {
+  background: #1e1e1e;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #7eb8f7;
+  font-size: 0.85rem;
+}
+
+.fetch-seccion {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.fetch-seccion h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Badges de método HTTP */
+.metodo-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  font-family: monospace;
+}
+
+.metodo-get    { background: #1a3d1a; color: #5fce5f; border: 1px solid #2d5c2d; }
+.metodo-post   { background: #1a2e4a; color: #5aabff; border: 1px solid #1e4070; }
+.metodo-put    { background: #3d2e00; color: #f5c518; border: 1px solid #5c4400; }
+.metodo-delete { background: #3d1010; color: #ff6b6b; border: 1px solid #5c1818; }
+
+/* Snippet de código */
+.codigo-snippet {
+  background: #0d0d0d;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font-size: 0.8rem;
+  color: #a8c4e0;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+/* Botones de acción */
+.btn-accion {
+  border: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+  font-family: monospace;
+}
+
+.btn-accion:hover { opacity: 0.85; }
+
+.btn-get    { background: #2d5c2d; color: #5fce5f; }
+.btn-post   { background: #1e4070; color: #5aabff; }
+.btn-put    { background: #5c4400; color: #f5c518; }
+.btn-delete { background: #5c1818; color: #ff6b6b; }
+
+/* Fila de input + botón */
+.fetch-fila {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.fetch-input {
+  width: 150px;
+  margin-bottom: 0;
+}
+
+/* Form de varios campos */
+.fetch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fetch-form .btn-accion {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+}
+
+/* Resultado JSON */
+.resultado-box {
+  margin-top: 1rem;
+  background: #0d0d0d;
+  border: 1px solid #1e3d1e;
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font-size: 0.78rem;
+  color: #7fdb7f;
+  overflow-x: auto;
+  max-height: 300px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.resultado-box.resultado-error {
+  border-color: #5c1818;
+  color: #ff6b6b;
+}
